@@ -7,10 +7,10 @@ from rest_framework.permissions import (
     IsAuthenticated,
     IsAuthenticatedOrReadOnly,
 )
-from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from .models import Categoria, Etiqueta, Evento
+from .pagination import EventoPagination
 from .permissions import IsEventoOrganizadorOrReadOnly
 from .serializers import (
     CategoriaSerializer,
@@ -46,12 +46,6 @@ class EtiquetaViewSet(
     queryset = Etiqueta.objects.all()
     serializer_class = EtiquetaSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
-
-
-class EventoPagination(PageNumberPagination):
-    page_size = 6
-    page_size_query_param = "page_size"
-    max_page_size = 50
 
 
 class EventoViewSet(viewsets.ModelViewSet):
