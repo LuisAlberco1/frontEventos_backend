@@ -1,5 +1,3 @@
-"""API views and endpoint logic."""
-
 from django.db.models import Q
 from rest_framework import generics, mixins, status, viewsets
 from rest_framework.permissions import (
